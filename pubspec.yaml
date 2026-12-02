@@ -23,7 +23,7 @@ dependencies:
   rosenweg_basis:
     git:
       url: https://github.com/Rosenweg/rosenweg-basis.git
-      ref: v0.11.1
+      ref: v0.12.1
 
 dev_dependencies:
   flutter_test:
@@ -36,3 +36,5 @@ flutter:
   assets:
     - assets/logo/rosenweg-mailfreigabe-512.png
     - assets/logo/rosenweg-mailfreigabe-klein.png
+    - assets/logo/rosenweg-mailfreigabe-technik-512.png
+    - assets/logo/rosenweg-mailfreigabe-technik-klein.png

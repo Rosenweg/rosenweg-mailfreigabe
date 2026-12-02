@@ -159,25 +159,3 @@ class EmpfaengerZeilen extends StatelessWidget {
   }
 }
 
-/// Stand als farbiges Schild.
-class StatusSchild extends StatelessWidget {
-  const StatusSchild(this.status, {super.key});
-  final MailStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = status.farbe(Theme.of(context).colorScheme);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.1),
-        border: Border.all(color: c.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        status.text,
-        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}

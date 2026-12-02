@@ -225,8 +225,16 @@ void main() {
 
   test('Kennung, Ordner und Logo passen zusammen', () {
     expect(appAngaben.kennung, 'ch.rosenweg4303.mailfreigabe');
-    expect(appAngaben.gruppe, RosenwegGruppe.technik);
+    expect(appAngaben.gruppe, RosenwegGruppe.verwaltung);
     expect(File('assets/logo/${appAngaben.ordner}-512.png').existsSync(), isTrue);
+    expect(File('assets/logo/${appAngaben.ordner}-technik-512.png').existsSync(), isTrue);
     expect(File('assets/logo/${appAngaben.ordner}-klein.png').existsSync(), isTrue);
+  });
+
+  test('Zwei Stufen: Freigeber blau, Technik/Praesident/Admin gruen', () {
+    expect(appAngaben.farbGruppen, {RosenwegGruppe.technik});
+    expect(gruppeAusRechten(appAngaben, Rechte.ausAuthMe({'groups': ['technik']})), RosenwegGruppe.technik);
+    expect(gruppeAusRechten(appAngaben, Rechte.ausAuthMe({'groups': ['praesident']})), RosenwegGruppe.technik);
+    expect(gruppeAusRechten(appAngaben, Rechte.ausAuthMe({'groups': ['stweg3-verwaltung']})), RosenwegGruppe.verwaltung);
   });
 }

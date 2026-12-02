@@ -155,7 +155,7 @@ class _Inhalt extends StatelessWidget {
       children: [
         Row(
           children: [
-            StatusSchild(m.status),
+            StatusSchild(m.status.text, farbe: m.status.farbe(Theme.of(context).colorScheme)),
             const SizedBox(width: 8),
             Expanded(child: Text([quelleText(m.quelle), if (m.quelleId != null) '#${m.quelleId}'].join(' '), style: klein)),
           ],
