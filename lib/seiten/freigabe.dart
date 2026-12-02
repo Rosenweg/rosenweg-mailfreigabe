@@ -131,7 +131,7 @@ class MailKarte extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: Text(m.betreff, style: t.titleSmall)),
-                  if (mitStatus) ...[const SizedBox(width: 8), StatusSchild(m.status)],
+                  if (mitStatus) ...[const SizedBox(width: 8), StatusSchild(m.status.text, farbe: m.status.farbe(Theme.of(context).colorScheme))],
                 ],
               ),
               const SizedBox(height: 6),
