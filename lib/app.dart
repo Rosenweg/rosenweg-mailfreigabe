@@ -16,7 +16,10 @@ const appAngaben = RosenwegApp(
   logo: AssetImage('assets/logo/rosenweg-mailfreigabe-512.png'),
   // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);
   // neue-app.sh setzt sie aus werkzeug/logo/flutter-apps.txt
-  gruppe: RosenwegGruppe.technik,
+  // Zwei Stufen (Entscheid Stefan 02.12.2026): Freigeber nach Freigabe-Regel blau, Technik und
+  // Praesident gruen (sie sehen und geben alle Mails frei, GET /api/verwaltung-mail-queue/zur-freigabe).
+  gruppe: RosenwegGruppe.verwaltung,
+  farbGruppen: {RosenwegGruppe.technik},
 );
 
 /// --dart-define=RW_ATTRAPPE=1: ohne Anmeldung und ohne Server, mit

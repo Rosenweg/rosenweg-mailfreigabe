@@ -10,5 +10,8 @@
 #   sh assets/logo/erzeugen.sh [pfad/zu/rosenweg-basis]
 set -eu
 BASIS="${1:-../rosenweg-basis}"
-GRUPPE=technik
-sh "$BASIS/werkzeug/logo/app-symbole.sh" . rosenweg-mailfreigabe "Rosenweg Mail-Freigabe" assets/logo/zeichen/mail-freigabe.svg "$GRUPPE"
+GRUPPE=verwaltung
+# Zwei Stufen (Entscheid Stefan 02.12.2026): Freigeber nach Regel blau (Grundfarbe), Technik/Praesident gruen
+FARBEN="technik"
+FARBEN="$FARBEN" sh "$BASIS/werkzeug/logo/app-symbole.sh" . rosenweg-mailfreigabe "Rosenweg Mail-Freigabe" assets/logo/zeichen/mail-freigabe.svg "$GRUPPE"
+python3 "$BASIS/werkzeug/logo/farben-einbauen.py" . --standard "$GRUPPE" --farben $FARBEN >/dev/null

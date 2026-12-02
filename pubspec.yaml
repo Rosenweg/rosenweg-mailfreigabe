@@ -36,3 +36,5 @@ flutter:
   assets:
     - assets/logo/rosenweg-mailfreigabe-512.png
     - assets/logo/rosenweg-mailfreigabe-klein.png
+    - assets/logo/rosenweg-mailfreigabe-technik-512.png
+    - assets/logo/rosenweg-mailfreigabe-technik-klein.png
