@@ -50,9 +50,13 @@ class _HauptState extends State<Haupt> {
   /// Gerade offene Mail (Benachrichtigung fuer dieselbe nicht doppelt oeffnen).
   int? _offen;
 
+  void Function()? _abmeldenAbmelden;
+
   @override
   void initState() {
     super.initState();
+    // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
+    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
   }
 
@@ -123,6 +127,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
     }
@@ -143,7 +148,7 @@ class _HauptState extends State<Haupt> {
           padding: const EdgeInsets.all(10),
           child: Image.asset('assets/logo/rosenweg-mailfreigabe-klein.png', semanticLabel: 'Logo'),
         ),
-        aktionen: [_Menue(sitzung: s)],
+        sitzung: s,
         ziele: [
           GeruestZiel(
             titel: 'Freigeben',
@@ -161,40 +166,4 @@ class _HauptState extends State<Haupt> {
       ),
     );
   }
-}
-
-/// Menue oben rechts: Anmeldung (echter Stand, "Nach Updates suchen"),
-/// Ueber, Abmelden (nicht auf geteilten Telefonen – dort meldet Rosenweg
-/// Geraet ab).
-class _Menue extends StatelessWidget {
-  const _Menue({required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: 'Mehr',
-    onSelected: (w) async {
-      switch (w) {
-        case 'anmeldung':
-          await zeigeAnmeldung(context, sitzung);
-        case 'ueber':
-          await zeigeUeber(context, sitzung.app);
-        case 'abmelden':
-          if (await frage(
-            context,
-            'Abmelden?',
-            'Danach musst du dich neu anmelden. Benachrichtigungen kommen erst wieder nach der Anmeldung.',
-            ja: 'Abmelden',
-          )) {
-            await HintergrundAbfrage.abmelden(sitzung.app);
-            await sitzung.abmelden();
-          }
-      }
-    },
-    itemBuilder: (_) => [
-      PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${sitzung.name ?? 'angemeldet'}')),
-      PopupMenuItem(value: 'ueber', child: Text('Über ${sitzung.app.name}')),
-      if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
-    ],
-  );
 }
