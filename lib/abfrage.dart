@@ -10,9 +10,10 @@ const zurFreigabeSchluessel = 'zur-freigabe';
 /// Benachrichtigungs-Nummer je Mail (gleiche Nummer ersetzt die fruehere).
 int benachrichtigungFuer(int id) => Benachrichtigung.idFuer('mail-$id');
 
-/// Abfrage fuer Benachrichtigungen (ohne Push, ohne ntfy): Android etwa alle
-/// 15 Minuten im Hintergrund, iOS wann iOS will, am Computer jede Minute,
-/// solange die App laeuft.
+/// Abfrage fuer Benachrichtigungen: Android sofort nach einer Push-Meldung
+/// (FCM, sonst eigene Verbindung; main.dart) und etwa alle 15 Minuten im
+/// Hintergrund, iOS wann iOS will, am Computer jede Minute, solange die App
+/// laeuft.
 ///
 ///  * neue Mail, die auf **meine** Freigabe wartet → "Neue Mail wartet auf
 ///    Freigabe" mit Betreff und Empfaengern; antippen = die Mail

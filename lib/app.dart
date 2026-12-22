@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
@@ -25,3 +26,7 @@ const appAngaben = RosenwegApp(
 /// --dart-define=RW_ATTRAPPE=1: ohne Anmeldung und ohne Server, mit
 /// erfundenen Vorfuehrdaten (Entwicklung, Bildschirmfotos, Tests).
 const attrappe = bool.fromEnvironment('RW_ATTRAPPE');
+
+/// Zaehlt Push-Meldungen bei offener App (main.dart, `RosenwegPush.beiNachricht`):
+/// die Hauptseite laedt dann neu.
+final neueDaten = ValueNotifier<int>(0);

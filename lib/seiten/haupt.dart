@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../abfrage.dart';
+import '../app.dart';
 import '../daten.dart';
 import '../mail_api.dart';
 import 'alle.dart';
@@ -23,9 +24,10 @@ import 'mail.dart';
 /// oder ablehnt, entscheidet die API je Mail (Technik/Praesident alles,
 /// sonst die Gruppen der Freigabe-Regel, eigene Mails nur lesen).
 ///
-/// Benachrichtigung "Neue Mail wartet auf Freigabe" ohne Push: Android/iOS
-/// ueber die Abfrage im Hintergrund ([mailAbfrage]); solange die App offen
-/// ist, laedt sie alle 2 Minuten neu (am Computer kommt auch dann die
+/// Benachrichtigung "Neue Mail wartet auf Freigabe": Android/iOS ueber die
+/// Abfrage im Hintergrund ([mailAbfrage]), die eine Push-Meldung sofort
+/// anstoesst (sonst alle 15 Minuten); solange die App offen ist, laedt sie
+/// bei jeder Meldung ([neueDaten]) und alle 2 Minuten neu (am Computer kommt auch dann die
 /// Benachrichtigung). Antippen oeffnet die Mail.
 class Haupt extends StatefulWidget {
   const Haupt({super.key, required this.sitzung, this.hintergrund});
@@ -57,6 +59,7 @@ class _HauptState extends State<Haupt> {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
     _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    neueDaten.addListener(_nachAktion);
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
   }
 
@@ -127,6 +130,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    neueDaten.removeListener(_nachAktion);
     _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
