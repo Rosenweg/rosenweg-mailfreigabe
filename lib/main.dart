@@ -20,8 +20,15 @@ void hintergrund() => HintergrundAbfrage.ausfuehren(appAngaben, mailAbfrage);
 ///
 /// Die Abfrage im Hintergrund meldet erst [Haupt] beim System an, also nach
 /// der Anmeldung; "Abmelden" meldet sie wieder ab.
+///
+/// push: Meldungen ueber FCM, sonst eigene Verbindung (rosenweg_basis
+/// docs/push.md). Der Server meldet jede Mail, die neu auf Freigabe wartet
+/// oder erledigt ist (`art: mail`); die Meldung stoesst [mailAbfrage] sofort
+/// an, bei offener App laedt die Liste neu ([neueDaten]). Ohne beides bleibt
+/// die Abfrage alle 15 Minuten. In der Attrappe nie.
 void main() => rosenwegStarten(
   appAngaben,
   (sitzung) => Haupt(sitzung: sitzung, hintergrund: attrappe ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund)),
   sitzung: attrappe ? attrappeSitzung(appAngaben) : null,
+  push: attrappe ? null : RosenwegPush(beiNachricht: (_) => neueDaten.value++),
 );

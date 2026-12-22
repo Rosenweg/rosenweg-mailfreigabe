@@ -36,7 +36,8 @@ Zwei Bereiche – auf dem Handy unten, am Computer links:
   gesendet, abgelehnt, Fehler).
 
 **Benachrichtigung**: „Neue Mail wartet auf Freigabe“ mit Betreff und
-Empfängern; antippen öffnet die Mail. Auf Android etwa alle 15 Minuten auch bei
+Empfängern; antippen öffnet die Mail. Auf Android sofort (Meldung über Google FCM, sonst
+über die eigene Verbindung zum Rosenweg; spätestens nach 15 Minuten), auch bei
 geschlossener App, auf iOS wann iOS es erlaubt, am Computer solange die App
 läuft (alle 2 Minuten). Gibt jemand anderes die Mail frei, verschwindet die
 Benachrichtigung. Auf geteilten Telefonen gibt es keine Benachrichtigungen.
