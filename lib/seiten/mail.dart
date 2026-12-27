@@ -164,12 +164,12 @@ class _Inhalt extends StatelessWidget {
         if (m.wartet && !(m.darfBearbeiten ?? false))
           const Padding(
             padding: EdgeInsets.only(bottom: 8),
-            child: Hinweis('Wartet auf Freigabe. Freigeben dürfen die Personen aus der Freigabe-Regel; den Stand siehst du hier.'),
+            child: Hinweis('Wartet auf Freigabe. Freigeben dürfen die Personen aus der Freigabe-Regel; den Stand sehen Sie hier.'),
           ),
         if (m.wartet && m.schonFreigegeben)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Hinweis('Du hast schon freigegeben – es braucht noch ${m.noetig - m.freigabenAnzahl} weitere Freigabe.'),
+            child: Hinweis('Sie haben schon freigegeben – es braucht noch ${m.noetig - m.freigabenAnzahl} weitere Freigabe.'),
           ),
         if (m.status == MailStatus.fehler && m.sendeFehler != null)
           Padding(

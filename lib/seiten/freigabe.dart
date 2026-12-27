@@ -41,7 +41,7 @@ class FreigabeSeite extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                 child: Text(
-                  mails.length == 1 ? '1 Mail wartet auf deine Freigabe' : '${mails.length} Mails warten auf deine Freigabe',
+                  mails.length == 1 ? '1 Mail wartet auf Ihre Freigabe' : '${mails.length} Mails warten auf Ihre Freigabe',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
@@ -93,7 +93,7 @@ class _Leer extends StatelessWidget {
           Text('Nichts zur Freigabe', style: t.titleMedium),
           const SizedBox(height: 6),
           Text(
-            'Sobald eine Mail auf deine Freigabe wartet, meldet sich die App – auch wenn sie geschlossen ist.',
+            'Sobald eine Mail auf Ihre Freigabe wartet, meldet sich die App – auch wenn sie geschlossen ist.',
             textAlign: TextAlign.center,
             style: t.bodyMedium?.copyWith(color: f.onSurfaceVariant),
           ),

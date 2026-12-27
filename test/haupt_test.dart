@@ -55,7 +55,7 @@ void main() {
     final a = await zeigen(t);
     expect(bereich('Freigeben'), findsOneWidget);
     expect(bereich('Alle Mails'), findsOneWidget);
-    expect(find.text('2 Mails warten auf deine Freigabe'), findsOneWidget);
+    expect(find.text('2 Mails warten auf Ihre Freigabe'), findsOneWidget);
     expect(find.text(einladung), findsOneWidget);
     expect(find.text(auszahlung), findsOneWidget);
     expect(find.text('14 verdeckte Empfänger'), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
     await t.pumpAndSettle();
     expect(a.anfragen.where((r) => r.methode == 'POST').map((r) => r.pfad), ['/api/verwaltung-mail-queue/41/freigeben']);
     expect(find.text('Freigegeben und versendet.'), findsOneWidget);
-    expect(find.text('1 Mail wartet auf deine Freigabe'), findsOneWidget);
+    expect(find.text('1 Mail wartet auf Ihre Freigabe'), findsOneWidget);
     expect(find.text(einladung), findsNothing);
   });
 
@@ -176,7 +176,7 @@ void main() {
 
   testWidgets('API noch ohne zur-freigabe: Rueckfall auf die Liste', (t) async {
     final a = await zeigen(t, a: Attrappe(mitZurFreigabe: false));
-    expect(find.text('2 Mails warten auf deine Freigabe'), findsOneWidget);
+    expect(find.text('2 Mails warten auf Ihre Freigabe'), findsOneWidget);
     expect(a.anfragen.any((r) => r.pfad == '/api/verwaltung-mail-queue?status=pending'), isTrue);
   });
 
