@@ -222,7 +222,7 @@ class FreigabeErgebnis {
 
   String get text => gesendet
       ? 'Freigegeben und versendet.'
-      : 'Deine Freigabe ist verbucht ($freigaben von $noetig). Es braucht noch ${noetig - freigaben} weitere.';
+      : 'Ihre Freigabe ist verbucht ($freigaben von $noetig). Es braucht noch ${noetig - freigaben} weitere.';
 }
 
 /// "heute 14:05", "gestern 09:12", "27.11. 08:00", "27.11.2025".

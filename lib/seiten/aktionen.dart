@@ -14,7 +14,7 @@ Future<bool> freigebenMitFrage(BuildContext context, MailApi api, Mail m) async 
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(sendet ? 'Freigeben und senden?' : 'Deine Freigabe geben?'),
+      title: Text(sendet ? 'Freigeben und senden?' : 'Ihre Freigabe geben?'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

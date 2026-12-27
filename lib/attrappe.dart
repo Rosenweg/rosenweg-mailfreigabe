@@ -241,7 +241,7 @@ class Attrappe implements Transport {
     }
     if (methode == 'POST' && rest.length == 2 && rest[1] == 'freigeben') {
       if (!_darf(m)) return (status: 403, json: {'error': 'Freigabe erfordert eine der Gruppen: technik,praesident'});
-      if (_vonMir(m)) return (status: 409, json: {'error': 'Du hast bereits freigegeben'});
+      if (_vonMir(m)) return (status: 409, json: {'error': 'Sie haben bereits freigegeben'});
       final fr = m['freigaben'] as List;
       fr.add({'approver_email': ich, 'approved_at': _nun()});
       final noetig = (m['regel'] as Map)['min_approvers'] as int;

@@ -19,7 +19,7 @@ Telefon an – in der App gibt es dann kein „Abmelden“.
 
 Zwei Bereiche – auf dem Handy unten, am Computer links:
 
-- **Freigeben**: alle Mails, die jetzt auf *deine* Freigabe warten, die älteste
+- **Freigeben**: alle Mails, die jetzt auf *Ihre* Freigabe warten, die älteste
   zuerst. Jede Karte zeigt Betreff, Empfänger (An, CC, Anzahl BCC), den Anfang
   des Textes, wer sie eingestellt hat und – beim Vier-Augen-Prinzip – wie viele
   Freigaben schon da sind.
